@@ -105,7 +105,7 @@ figure {
 }
 
 h1 {
-  max-width: 720px;
+  max-width: 100%;
   margin-bottom: 14px;
   color: #f0f0ec;
   font-size: clamp(38px, 7vw, 58px);
@@ -115,7 +115,7 @@ h1 {
 }
 
 .intro-deck {
-  max-width: 620px;
+  max-width: 820px;
   margin-bottom: 0;
   color: #b7b7b1;
   font-family: Georgia, "Times New Roman", serif;
@@ -161,7 +161,7 @@ h1 {
   color: #c8c8c2;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
-  line-height: 1.75;
+  line-height: 1.5;
 }
 
 .author-card {
@@ -175,12 +175,16 @@ h1 {
 }
 
 .author-avatar {
-  display: block;
+  display: grid;
   width: 60px;
   height: 60px;
   flex: 0 0 auto;
+  place-items: center;
   border-radius: 50%;
-  object-fit: cover;
+  background: #30382a;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .author-details {
@@ -229,7 +233,7 @@ h1 {
   color: #eeeeea;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 22px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .article-body section {
@@ -264,6 +268,23 @@ h1 {
   border-radius: 2px;
 }
 
+.article-body .airplane-figure img {
+  height: 430px;
+  object-position: center 58%;
+}
+
+.article-body .reddit-figure {
+  width: 100%;
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.article-body .article-figure.reddit-figure img {
+  height: auto;
+  object-fit: contain;
+}
+
 blockquote {
   margin: 34px 0;
   padding: 2px 0 2px 23px;
@@ -275,42 +296,70 @@ blockquote {
   line-height: 1.55;
 }
 
-.sources {
+blockquote p {
+  margin-bottom: 12px;
+}
+
+.quote-attribution {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  font-style: normal;
+  text-align: left;
+}
+
+.article-figure figcaption a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--soft);
+  text-underline-offset: 2px;
+}
+
+.references {
   margin-top: 45px;
   padding-top: 27px;
   border-top: 1px solid var(--line);
   scroll-margin-top: 28px;
 }
 
-.sources .eyebrow {
-  margin-bottom: 8px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 11px;
-}
-
-.sources h2 {
+.references h2 {
+  margin-bottom: 18px;
   font-size: 24px;
 }
 
-.sources ol {
+.references ol {
   margin: 0;
   padding-left: 20px;
   color: var(--muted);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.5;
 }
 
-.sources li {
+.references li {
   padding-left: 4px;
   margin: 10px 0;
 }
 
-.sources li a {
+.references li a {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-color: #68765a;
   text-underline-offset: 3px;
+}
+
+.references .apa-references {
+  padding-left: 2em;
+  list-style: none;
+}
+
+.references .apa-references li {
+  margin: 12px 0;
+  padding-left: 2em;
+  text-indent: -2em;
 }
 
 .site-footer {
@@ -390,6 +439,10 @@ blockquote {
 
   .article-body .article-figure img {
     height: 250px;
+  }
+
+  .article-body .airplane-figure img {
+    height: 300px;
   }
 
   .footer-note {
